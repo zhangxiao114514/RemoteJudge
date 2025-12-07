@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>导入题目</h2>
+    <div class="card">
+        <div class="card-body">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST" enctype="multipart/form-data" action="{{ url_for('import_problems') }}">
+                <div class="form-group">
+                    <label for="file">选择题目压缩包</label>
+                    <input type="file" class="form-control-file" id="file" name="file" accept=".zip" required>
+                    <small class="form-text text-muted">请上传包含题目数据的ZIP压缩包</small>
+                </div>
+                <button type="submit" class="btn btn-primary">导入</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

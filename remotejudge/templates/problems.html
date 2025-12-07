@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}题目列表 - RemoteJudge{% endblock %}
+
+{% block content %}
+<h2>题目列表</h2>
+<div class="problem-list">
+    {% for problem in problems %}
+    <div class="problem-card">
+        <h3>
+            <a href="#">{{ problem.id }}. {{ problem.title }}</a>
+        </h3>
+        <div class="problem-meta">
+            <span class="badge bg-secondary">难度: {{ problem.difficulty }}</span>
+            <span class="text-muted">通过率: {{ problem.ac_rate }}%</span>
+        </div>
+    </div>
+    {% else %}
+    <div class="alert alert-info">暂无题目</div>
+    {% endfor %}
+</div>
+{% endblock %}

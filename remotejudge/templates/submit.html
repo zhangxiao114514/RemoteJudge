@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}提交代码 - RemoteJudge{% endblock %}
+
+{% block content %}
+<h2>提交代码</h2>
+<form method="POST" action="{{ url_for('submit') }}">
+    <div class="mb-3">
+        <label for="problem_id" class="form-label">题目ID</label>
+        <input type="text" class="form-control" id="problem_id" name="problem_id" required>
+    </div>
+    <div class="mb-3">
+        <label for="language" class="form-label">语言</label>
+        <select class="form-select" id="language" name="language" required>
+            <option value="">-- 请选择语言 --</option>
+            <option value="python">Python 3 (3.8+)</option>
+            <option value="cpp">C++ 17 (GCC 9.2.1+)</option>
+        </select>
+    </div>
+    <div class="mb-3">
+        <label for="platform" class="form-label">判题平台</label>
+        <select class="form-select" id="platform" name="platform" required>
+            <option value="">-- 请选择平台 --</option>
+            <option value="codeforces">Codeforces</option>
+            <option value="spoj">SPOJ</option>
+            <option value="uva">UVa</option>
+            <option value="atcoder">AtCoder</option>
+        </select>
+    </div>
+    <div class="mb-3">
+        <label for="code" class="form-label">代码</label>
+        <textarea class="form-control" id="code" name="code" rows="10" required></textarea>
+    </div>
+    <button type="submit" class="btn btn-submit">提交</button>
+</form>
+{% endblock %}

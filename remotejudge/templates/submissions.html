@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}提交记录 - RemoteJudge{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>我的提交记录</h2>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>题目</th>
+                <th>语言</th>
+                <th>结果</th>
+                <th>时间</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for submission in submissions %}
+            <tr>
+                <td>{{ submission.id }}</td>
+                <td>{{ submission.problem.title }}</td>
+                <td>{{ submission.language }}</td>
+                <td>{{ submission.result }}</td>
+                <td>{{ submission.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                <td>
+                    <a href="{{ url_for('submission_detail', submission_id=submission.id) }}" class="btn btn-sm btn-info">查看</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}首页 - RemoteJudge{% endblock %}
+
+{% block content %}
+<div class="jumbotron">
+    <h1 class="display-4">欢迎来到RemoteJudge</h1>
+    <p class="lead">一个类似Luogu的在线判题系统</p>
+    <hr class="my-4">
+    <p>开始你的编程挑战之旅</p>
+    <a class="btn btn-primary btn-lg" href="{{ url_for('problems') }}" role="button">查看题目</a>
+</div>
+{% endblock %}

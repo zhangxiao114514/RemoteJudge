@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}绑定账号 - RemoteJudge{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2>绑定判题平台账号</h2>
+    <form method="POST" action="{{ url_for('bind_accounts') }}">
+        <div class="mb-3">
+            <label for="codeforces" class="form-label">Codeforces 用户名</label>
+            <input type="text" class="form-control" id="codeforces" name="codeforces" 
+                   value="{{ current_user.codeforces_handle or '' }}">
+        </div>
+        <div class="mb-3">
+            <label for="spoj" class="form-label">SPOJ 用户名</label>
+            <input type="text" class="form-control" id="spoj" name="spoj" 
+                   value="{{ current_user.spoj_handle or '' }}">
+        </div>
+        <div class="mb-3">
+            <label for="uva" class="form-label">UVa 用户名</label>
+            <input type="text" class="form-control" id="uva" name="uva" 
+                   value="{{ current_user.uva_handle or '' }}">
+        </div>
+        <div class="mb-3">
+            <label for="atcoder" class="form-label">AtCoder 用户名</label>
+            <input type="text" class="form-control" id="atcoder" name="atcoder" 
+                   value="{{ current_user.atcoder_handle or '' }}">
+        </div>
+        <button type="submit" class="btn btn-primary">保存</button>
+    </form>
+</div>
+{% endblock %}
